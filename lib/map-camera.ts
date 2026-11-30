@@ -49,6 +49,30 @@ export function zoomAt(
   )
 }
 
+type FocusPlace = {
+  countryPin?: boolean
+  statePin?: boolean
+  wishlist?: boolean
+}
+
+export type PlaceFocus = {
+  zoom: number
+  pitch: number
+}
+
+/**
+ * How far the globe flies when a pin opens.
+ * A restaurant stays at street level. A country or a state stays a region,
+ * so the shading is still readable instead of filling the screen.
+ */
+export function placeFocus(place: FocusPlace, phone: boolean, reducedMotion = false): PlaceFocus {
+  if (place.countryPin) return { zoom: phone ? 2.8 : 3.2, pitch: phone || reducedMotion ? 0 : 16 }
+  if (place.statePin) return { zoom: phone ? 4.8 : 5.4, pitch: phone || reducedMotion ? 0 : 22 }
+  const pitch = phone || reducedMotion ? 0 : 38
+  if (place.wishlist) return { zoom: 4.4, pitch }
+  return { zoom: phone ? 12.2 : 13.4, pitch }
+}
+
 export function framePoint(
   px: number,
   py: number,

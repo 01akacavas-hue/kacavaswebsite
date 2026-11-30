@@ -9,6 +9,7 @@ import "maplibre-gl/dist/maplibre-gl.css"
 import { ClusterDonut } from "@/components/map/cluster-donut"
 import { MapScopeToggle, ShadeLegend, type MapScope } from "@/components/map/shade-legend"
 import { loadEditorialStyle, type RecolorableStyle } from "@/lib/globe-style"
+import { placeFocus } from "@/lib/map-camera"
 import { brotherFillColor } from "@/lib/shade-color"
 import { countryShadeGeoJSON, stateShadeGeoJSON } from "@/lib/shade-geo"
 import { placeIdFromMapFeatures, placesToGeoJSON, trailsToGeoJSON } from "@/lib/pins"
@@ -231,9 +232,8 @@ export function GlobeMap({
     if (flown.current === key) return
     flown.current = key
     spinPaused.current = true
-    const pitch = phone || reducedMotion ? 0 : 38
-    const zoom = selected.wishlist ? 4.4 : phone ? 12.2 : 13.4
-    void fly(map, selected.longitude, selected.latitude, zoom, pitch, reducedMotion ? 0 : 1400)
+    const focus = placeFocus(selected, phone, reducedMotion)
+    void fly(map, selected.longitude, selected.latitude, focus.zoom, focus.pitch, reducedMotion ? 0 : 1400)
   }, [map, selected, phone, reducedMotion])
 
   useEffect(() => {

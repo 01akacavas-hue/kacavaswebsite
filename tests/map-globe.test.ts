@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 import { recolorStyle } from "../lib/globe-style"
+import { placeFocus } from "../lib/map-camera"
 import {
   brotherCount,
   defaultMapFilters,
@@ -135,6 +136,24 @@ describe("trails and pins", () => {
     assert.equal(feature?.properties.open, 1)
     assert.equal(feature?.properties.alec, 0.5)
     assert.equal(feature?.properties.niko, 0.5)
+  })
+})
+
+describe("pin focus", () => {
+  it("frames a country or a state as a region and keeps a restaurant at street level", () => {
+    const country = placeFocus({ countryPin: true }, false)
+    const state = placeFocus({ statePin: true }, false)
+    const city = placeFocus({ wishlist: true }, false)
+    const door = placeFocus({}, false)
+    assert.ok(country.zoom < 4)
+    assert.ok(state.zoom > country.zoom)
+    assert.ok(state.zoom < 7)
+    assert.equal(city.zoom, 4.4)
+    assert.equal(door.zoom, 13.4)
+    assert.equal(placeFocus({}, true).zoom, 12.2)
+    assert.equal(placeFocus({ countryPin: true }, true).pitch, 0)
+    assert.equal(placeFocus({ statePin: true }, false, true).pitch, 0)
+    assert.equal(placeFocus({}, false).pitch, 38)
   })
 })
 
