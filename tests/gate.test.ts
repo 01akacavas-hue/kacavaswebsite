@@ -105,4 +105,10 @@ describe("site gate", () => {
     const config = readFileSync(join(import.meta.dirname, "../next.config.ts"), "utf8")
     assert.match(config, /unoptimized:\s*true/)
   })
+
+  it("sends the browser's favicon request to the site icon", () => {
+    const config = readFileSync(join(import.meta.dirname, "../next.config.ts"), "utf8")
+    assert.match(config, /source:\s*"\/favicon\.ico"/)
+    assert.match(config, /destination:\s*"\/icon"/)
+  })
 })

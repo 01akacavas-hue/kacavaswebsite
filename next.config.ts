@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  async redirects() {
+    return [{ source: "/favicon.ico", destination: "/icon", permanent: false }]
+  },
   images: {
     // The optimizer fetches /images without the session cookie, and the gate
     // then answers with the password page. The browser request includes the cookie.
